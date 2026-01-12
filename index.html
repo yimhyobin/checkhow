@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>점검하우 - 아파트 사전점검 전문</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts (Noto Sans KR) -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    
+    <style>
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+        }
+        .hero-bg {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('https://images.unsplash.com/photo-1502005229766-528c3d911f46?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+        .scroll-smooth {
+            scroll-behavior: smooth;
+        }
+        /* FAQ Accordion Transition */
+        .faq-content {
+            transition: max-height 0.3s ease-in-out, opacity 0.3s ease-in-out;
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+        }
+        .faq-content.active {
+            max-height: 200px;
+            opacity: 1;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 scroll-smooth">
+
+    <!-- Navigation -->
+    <nav class="bg-white shadow-md fixed w-full z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <a href="#" class="flex-shrink-0 flex items-center gap-2">
+                        <i class="ph-fill ph-house-line text-orange-400 text-3xl"></i>
+                        <span class="font-bold text-xl tracking-tight text-gray-900">점검하우</span>
+                    </a>
+                </div>
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#about" class="text-gray-600 hover:text-orange-500 font-medium transition">소개</a>
+                    <a href="#services" class="text-gray-600 hover:text-orange-500 font-medium transition">서비스</a>
+                    <a href="#process" class="text-gray-600 hover:text-orange-500 font-medium transition">진행절차</a>
+                    <a href="#pricing" class="text-gray-600 hover:text-orange-500 font-medium transition">비용</a>
+                    <a href="#reservation" class="text-gray-600 hover:text-orange-500 font-medium transition">예약하기</a>
+                    <a href="tel:1555-1463" class="bg-orange-400 text-white px-4 py-2 rounded-lg font-bold hover:bg-orange-500 transition flex items-center gap-2">
+                        <i class="ph-fill ph-phone"></i> 1555-1463
+                    </a>
+                </div>
+                <!-- Mobile menu button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-gray-600 hover:text-gray-900 focus:outline-none p-2">
+                        <i class="ph ph-list text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="#about" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-orange-500 hover:bg-orange-50">소개</a>
+                <a href="#services" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-orange-500 hover:bg-orange-50">서비스</a>
+                <a href="#process" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-orange-500 hover:bg-orange-50">진행절차</a>
+                <a href="#pricing" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-orange-500 hover:bg-orange-50">이용 요금</a>
+                <a href="#reservation" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-orange-500 hover:bg-orange-50">예약 하기</a>
+                <a href="tel:1555-1463" class="block px-3 py-2 rounded-md text-base font-bold text-orange-500 bg-orange-50 mt-2">
+                    <i class="ph-fill ph-phone mr-2"></i> 전화 문의하기
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-bg h-screen flex items-center justify-center relative pt-16">
+        <div class="text-center text-white px-4 max-w-4xl mx-auto">
+            <h1 class="text-4xl md:text-6xl font-black mb-6 leading-tight animate-fade-in-up">
+                설레는 입주,<br>
+                <span class="text-orange-400">완벽한 시작</span>을 함께합니다
+            </h1>
+            <p class="text-lg md:text-xl mb-8 text-gray-200 font-light">
+                전문 장비 점검부터 꼼꼼한 육안 점검까지.<br>
+                우리 가족이 살 집, <span class="font-bold">점검하우</span>가 확실하게 체크해 드립니다.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="#reservation" class="bg-orange-400 hover:bg-orange-500 text-white px-8 py-4 rounded-full font-bold text-lg transition shadow-lg flex items-center justify-center gap-2">
+                    <i class="ph-bold ph-calendar-check"></i> 간편 예약상담
+                </a>
+                <a href="tel:1555-1463" class="bg-white hover:bg-gray-100 text-gray-900 px-8 py-4 rounded-full font-bold text-lg transition shadow-lg flex items-center justify-center gap-2">
+                    <i class="ph-bold ph-phone-call"></i> 1555-1463
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Us Section (NEW) -->
+    <section id="about" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row items-center gap-16">
+                <div class="lg:w-1/2">
+                    <img src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="점검 전문가" class="rounded-2xl shadow-2xl w-full object-cover h-[500px]">
+                </div>
+                <div class="lg:w-1/2">
+                    <h2 class="text-orange-500 font-bold tracking-wide uppercase text-sm mb-2">ABOUT US</h2>
+                    <h3 class="text-3xl md:text-4xl font-bold text-gray-900 mb-6">집을 짓는 마음으로<br>꼼꼼하게 점검합니다.</h3>
+                    <p class="text-gray-600 leading-relaxed mb-6">
+                        점검하우는 단순한 하자를 찾는 것을 넘어, 입주민 여러분이 안심하고 생활할 수 있는 공간을 만드는 것을 목표로 합니다.
+                    </p>
+                    <div class="space-y-4">
+                        <div class="flex items-start">
+                            <div class="flex-shrink-0 mt-1">
+                                <i class="ph-fill ph-certificate text-orange-400 text-2xl"></i>
+                            </div>
+                            <div class="ml-4">
+                                <h4 class="text-lg font-bold text-gray-900">검증된 전문가 팀</h4>
+                                <p class="text-gray-500">건축 관련 자격증을 보유한 숙련된 전문가들이 직접 방문하여 점검합니다.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="flex-shrink-0 mt-1">
+                                <i class="ph-fill ph-tools text-orange-400 text-2xl"></i>
+                            </div>
+                            <div class="ml-4">
+                                <h4 class="text-lg font-bold text-gray-900">최첨단 장비 보유</h4>
+                                <p class="text-gray-500">눈에 보이지 않는 벽 속의 단열, 누수까지 열화상 카메라 등 전문 장비로 잡아냅니다.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="flex-shrink-0 mt-1">
+                                <i class="ph-fill ph-heart text-orange-400 text-2xl"></i>
+                            </div>
+                            <div class="ml-4">
+                                <h4 class="text-lg font-bold text-gray-900">책임감 있는 서비스</h4>
+                                <p class="text-gray-500">점검 후 끝이 아닙니다. 하자 접수 방법 안내 및 사후 관리 팁까지 챙겨드립니다.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-orange-500 font-bold tracking-wide uppercase text-sm mb-2">OUR SERVICES</h2>
+                <h3 class="text-3xl md:text-4xl font-bold text-gray-900">왜 전문가의 점검이 필요할까요?</h3>
+                <p class="mt-4 text-gray-500 max-w-2xl mx-auto">
+                    일반인의 눈으로는 찾기 힘든 하자를 최첨단 장비와 전문가의 노하우로 찾아냅니다.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Service 1 -->
+                <div class="bg-white p-8 rounded-2xl hover:shadow-xl transition duration-300 border border-gray-100">
+                    <div class="w-14 h-14 bg-orange-100 rounded-xl flex items-center justify-center text-orange-500 mb-6">
+                        <i class="ph-fill ph-thermometer text-3xl"></i>
+                    </div>
+                    <h4 class="text-xl font-bold mb-3">첨단 장비 점검</h4>
+                    <p class="text-gray-600 leading-relaxed">
+                        열화상 카메라, 레이저 레벨기, 공기질 측정기 등 전문 장비를 활용하여 단열, 누수, 수평 불량 등 보이지 않는 하자를 찾아냅니다.
+                    </p>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="bg-white p-8 rounded-2xl hover:shadow-xl transition duration-300 border border-gray-100">
+                    <div class="w-14 h-14 bg-green-100 rounded-xl flex items-center justify-center text-green-600 mb-6">
+                        <i class="ph-fill ph-eye text-3xl"></i>
+                    </div>
+                    <h4 class="text-xl font-bold mb-3">정밀 육안 점검</h4>
+                    <p class="text-gray-600 leading-relaxed">
+                        도배, 마루, 가구 스크래치, 코킹 마감 등 숙련된 전문가의 시선으로 집안 구석구석을 꼼꼼하게 마감 상태를 체크합니다.
+                    </p>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="bg-white p-8 rounded-2xl hover:shadow-xl transition duration-300 border border-gray-100">
+                    <div class="w-14 h-14 bg-purple-100 rounded-xl flex items-center justify-center text-purple-600 mb-6">
+                        <i class="ph-fill ph-house text-3xl"></i>
+                    </div>
+                    <h4 class="text-xl font-bold mb-3">입주/하자 점검</h4>
+                    <p class="text-gray-600 leading-relaxed">
+                        사전 점검일 동행부터 입주 청소 전 하자 체크까지, 입주 과정에서 발생할 수 있는 모든 문제를 대비합니다.
+                    </p>
+                </div>
+
+                <!-- Service 4 -->
+                <div class="bg-white p-8 rounded-2xl hover:shadow-xl transition duration-300 border border-gray-100">
+                    <div class="w-14 h-14 bg-amber-100 rounded-xl flex items-center justify-center text-amber-600 mb-6">
+                        <i class="ph-fill ph-file-text text-3xl"></i>
+                    </div>
+                    <h4 class="text-xl font-bold mb-3">리포트 제공</h4>
+                    <p class="text-gray-600 leading-relaxed">
+                        발견된 하자에 대한 상세한 위치 사진과 내용이 담긴 점검 리포트를 제공하여 시공사 접수를 편리하게 도와드립니다.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process Section (NEW) -->
+    <section id="process" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-orange-500 font-bold tracking-wide uppercase text-sm mb-2">PROCESS</h2>
+                <h3 class="text-3xl md:text-4xl font-bold text-gray-900">서비스 진행 절차</h3>
+                <p class="mt-4 text-gray-500">예약부터 사후관리까지 체계적인 시스템으로 운영됩니다.</p>
+            </div>
+
+            <div class="relative">
+                <!-- Connecting Line (Desktop) -->
+                <div class="hidden lg:block absolute top-1/2 left-0 w-full h-1 bg-gray-100 -translate-y-1/2 z-0"></div>
+                
+                <div class="grid grid-cols-1 lg:grid-cols-5 gap-8 relative z-10">
+                    <!-- Step 1 -->
+                    <div class="bg-white p-6 text-center group">
+                        <div class="w-20 h-20 mx-auto bg-orange-50 rounded-full flex items-center justify-center border-4 border-white shadow-lg group-hover:scale-110 transition duration-300 mb-6">
+                            <span class="text-2xl font-bold text-orange-500">01</span>
+                        </div>
+                        <h4 class="text-lg font-bold mb-2">상담 및 예약</h4>
+                        <p class="text-sm text-gray-500">전화 또는 홈페이지를 통해<br>일정을 예약합니다.</p>
+                    </div>
+
+                    <!-- Step 2 -->
+                    <div class="bg-white p-6 text-center group">
+                        <div class="w-20 h-20 mx-auto bg-orange-50 rounded-full flex items-center justify-center border-4 border-white shadow-lg group-hover:scale-110 transition duration-300 mb-6">
+                            <span class="text-2xl font-bold text-orange-500">02</span>
+                        </div>
+                        <h4 class="text-lg font-bold mb-2">예약 확정 (해피콜)</h4>
+                        <p class="text-sm text-gray-500">담당자가 연락드려<br>일정을 최종 확정합니다.</p>
+                    </div>
+
+                    <!-- Step 3 -->
+                    <div class="bg-white p-6 text-center group">
+                        <div class="w-20 h-20 mx-auto bg-orange-400 rounded-full flex items-center justify-center border-4 border-white shadow-lg group-hover:scale-110 transition duration-300 mb-6 ring-4 ring-orange-100">
+                            <i class="ph-fill ph-magnifying-glass text-3xl text-white"></i>
+                        </div>
+                        <h4 class="text-lg font-bold mb-2 text-orange-500">현장 방문 점검</h4>
+                        <p class="text-sm text-gray-500">전문가 2인 1조가 방문하여<br>정밀 점검을 실시합니다.</p>
+                    </div>
+
+                    <!-- Step 4 -->
+                    <div class="bg-white p-6 text-center group">
+                        <div class="w-20 h-20 mx-auto bg-orange-50 rounded-full flex items-center justify-center border-4 border-white shadow-lg group-hover:scale-110 transition duration-300 mb-6">
+                            <span class="text-2xl font-bold text-orange-500">04</span>
+                        </div>
+                        <h4 class="text-lg font-bold mb-2">브리핑 및 리포트</h4>
+                        <p class="text-sm text-gray-500">현장에서 하자 내용을 브리핑하고<br>점검 리포트를 발송합니다.</p>
+                    </div>
+
+                    <!-- Step 5 -->
+                    <div class="bg-white p-6 text-center group">
+                        <div class="w-20 h-20 mx-auto bg-orange-50 rounded-full flex items-center justify-center border-4 border-white shadow-lg group-hover:scale-110 transition duration-300 mb-6">
+                            <span class="text-2xl font-bold text-orange-500">05</span>
+                        </div>
+                        <h4 class="text-lg font-bold mb-2">사후 관리</h4>
+                        <p class="text-sm text-gray-500">하자 접수 방법 안내 및<br>지속적인 문의 응대.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery/Defect Examples Section (NEW) -->
+    <section class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-orange-500 font-bold tracking-wide uppercase text-sm mb-2">DEFECT CASES</h2>
+                <h3 class="text-3xl md:text-4xl font-bold text-gray-900">주요 하자 적발 사례</h3>
+                <p class="mt-4 text-gray-500">보이지 않는 곳까지 찾아낸 점검하우의 실제 사례입니다.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Case 1 -->
+                <div class="group relative overflow-hidden rounded-2xl shadow-lg cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1595846519845-68e298c2edd8?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="단열 불량" class="w-full h-64 object-cover transform group-hover:scale-110 transition duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent flex flex-col justify-end p-6">
+                        <span class="bg-orange-500 text-white text-xs font-bold px-2 py-1 rounded w-fit mb-2">장비 점검</span>
+                        <h4 class="text-white text-xl font-bold">창틀 주위 단열 부족</h4>
+                        <p class="text-gray-300 text-sm mt-1">열화상 카메라로 외풍 유입 확인</p>
+                    </div>
+                </div>
+                <!-- Case 2 -->
+                <div class="group relative overflow-hidden rounded-2xl shadow-lg cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="타일 파손" class="w-full h-64 object-cover transform group-hover:scale-110 transition duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent flex flex-col justify-end p-6">
+                        <span class="bg-blue-500 text-white text-xs font-bold px-2 py-1 rounded w-fit mb-2">육안 점검</span>
+                        <h4 class="text-white text-xl font-bold">욕실 타일 미세 크랙</h4>
+                        <p class="text-gray-300 text-sm mt-1">육안으로 확인 어려운 미세 실금 발견</p>
+                    </div>
+                </div>
+                <!-- Case 3 -->
+                <div class="group relative overflow-hidden rounded-2xl shadow-lg cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1513694203232-719a280e022f?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="마루 들뜸" class="w-full h-64 object-cover transform group-hover:scale-110 transition duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent flex flex-col justify-end p-6">
+                        <span class="bg-purple-500 text-white text-xs font-bold px-2 py-1 rounded w-fit mb-2">바닥 점검</span>
+                        <h4 class="text-white text-xl font-bold">강마루 들뜸 현상</h4>
+                        <p class="text-gray-300 text-sm mt-1">보행 시 소음 및 유격 발생 확인</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews Section (NEW) -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-orange-500 font-bold tracking-wide uppercase text-sm mb-2">REVIEWS</h2>
+                <h3 class="text-3xl md:text-4xl font-bold text-gray-900">고객 리얼 후기</h3>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Review 1 -->
+                <div class="bg-gray-50 p-8 rounded-2xl border border-gray-100 shadow-sm">
+                    <div class="flex items-center mb-4 text-yellow-400">
+                        <i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i>
+                    </div>
+                    <p class="text-gray-600 mb-6">"신혼집 입주라 걱정이 많았는데, 매니저님들이 정말 꼼꼼하게 봐주셨어요. 제가 못 보고 지나칠 뻔한 창문 유격까지 찾아주셔서 정말 다행이었습니다."</p>
+                    <div class="flex items-center">
+                        <div class="w-10 h-10 bg-gray-300 rounded-full flex items-center justify-center text-gray-500 font-bold">김</div>
+                        <div class="ml-3">
+                            <p class="text-sm font-bold text-gray-900">김** 고객님</p>
+                            <p class="text-xs text-gray-500">서울 강동구 신축 아파트 (84타입)</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Review 2 -->
+                <div class="bg-gray-50 p-8 rounded-2xl border border-gray-100 shadow-sm">
+                    <div class="flex items-center mb-4 text-yellow-400">
+                        <i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i>
+                    </div>
+                    <p class="text-gray-600 mb-6">"장비 점검이 신기하네요. 열화상 카메라로 보니까 단열이 안 된 부분이 딱 보였어요. 비용이 전혀 아깝지 않은 서비스였습니다."</p>
+                    <div class="flex items-center">
+                        <div class="w-10 h-10 bg-gray-300 rounded-full flex items-center justify-center text-gray-500 font-bold">이</div>
+                        <div class="ml-3">
+                            <p class="text-sm font-bold text-gray-900">이** 고객님</p>
+                            <p class="text-xs text-gray-500">경기 수원 신축 아파트 (59타입)</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Review 3 -->
+                <div class="bg-gray-50 p-8 rounded-2xl border border-gray-100 shadow-sm">
+                    <div class="flex items-center mb-4 text-yellow-400">
+                        <i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i>
+                    </div>
+                    <p class="text-gray-600 mb-6">"리포트가 정말 상세해요. 사진이랑 위치가 정확히 표시되어 있어서 나중에 시공사에 하자 접수할 때 정말 편했습니다. 강추합니다!"</p>
+                    <div class="flex items-center">
+                        <div class="w-10 h-10 bg-gray-300 rounded-full flex items-center justify-center text-gray-500 font-bold">박</div>
+                        <div class="ml-3">
+                            <p class="text-sm font-bold text-gray-900">박** 고객님</p>
+                            <p class="text-xs text-gray-500">인천 송도 신축 오피스텔</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing" class="py-20 bg-orange-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-12 bg-white rounded-3xl p-8 md:p-12 shadow-lg">
+                <div class="md:w-1/2">
+                    <h2 class="text-3xl font-bold text-gray-900 mb-4">합리적인 비용으로<br>최상의 서비스를 경험하세요.</h2>
+                    <p class="text-gray-600 mb-6 text-lg">
+                        평형(Area)에 따라 비용이 상이하며,<br>
+                        공동구매 진행 시 추가 할인 혜택이 있습니다.
+                    </p>
+                    <ul class="space-y-3 mb-8">
+                        <li class="flex items-center text-gray-700">
+                            <i class="ph-fill ph-check-circle text-orange-400 mr-2 text-xl"></i> 전문 점검팀 2인 1조 투입
+                        </li>
+                        <li class="flex items-center text-gray-700">
+                            <i class="ph-fill ph-check-circle text-orange-400 mr-2 text-xl"></i> 하자 리스트 작성 및 사진 촬영
+                        </li>
+                        <li class="flex items-center text-gray-700">
+                            <i class="ph-fill ph-check-circle text-orange-400 mr-2 text-xl"></i> 사후 관리 가이드 제공
+                        </li>
+                    </ul>
+                </div>
+                <div class="md:w-1/2 w-full">
+                    <div class="bg-orange-400 text-white rounded-2xl p-8 text-center relative overflow-hidden">
+                        <div class="absolute top-0 right-0 -mt-4 -mr-4 w-24 h-24 bg-orange-300 rounded-full opacity-50 blur-xl"></div>
+                        <h3 class="text-xl font-medium opacity-90 mb-2">기본 점검 비용</h3>
+                        <div class="text-5xl font-bold mb-2">15만원~</div>
+                        <p class="text-orange-50 text-sm mb-6">*평형별 상세 견적은 문의 바랍니다.</p>
+                        <a href="tel:1555-1463" class="inline-block bg-white text-orange-500 font-bold py-3 px-8 rounded-full hover:bg-gray-50 transition shadow-md w-full sm:w-auto">
+                            전화로 견적 문의하기
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section (NEW) -->
+    <section class="py-20 bg-white">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-orange-500 font-bold tracking-wide uppercase text-sm mb-2">FAQ</h2>
+                <h3 class="text-3xl font-bold text-gray-900">자주 묻는 질문</h3>
+            </div>
+            <div class="space-y-4">
+                <!-- FAQ Item 1 -->
+                <div class="border border-gray-200 rounded-lg overflow-hidden">
+                    <button class="w-full flex justify-between items-center p-5 bg-gray-50 hover:bg-gray-100 transition focus:outline-none" onclick="toggleFaq(this)">
+                        <span class="font-bold text-gray-800 text-left">Q. 점검 시간은 얼마나 걸리나요?</span>
+                        <i class="ph ph-caret-down text-gray-500 transform transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-content bg-white p-5 border-t border-gray-100 text-gray-600">
+                        평형에 따라 다르지만 보통 30평대 기준으로 약 1시간 30분에서 2시간 정도 소요됩니다. 꼼꼼한 점검을 위해 충분한 시간을 할애하고 있습니다.
+                    </div>
+                </div>
+                <!-- FAQ Item 2 -->
+                <div class="border border-gray-200 rounded-lg overflow-hidden">
+                    <button class="w-full flex justify-between items-center p-5 bg-gray-50 hover:bg-gray-100 transition focus:outline-none" onclick="toggleFaq(this)">
+                        <span class="font-bold text-gray-800 text-left">Q. 입주자도 함께 있어야 하나요?</span>
+                        <i class="ph ph-caret-down text-gray-500 transform transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-content bg-white p-5 border-t border-gray-100 text-gray-600">
+                        네, 가능하시다면 동행을 권장드립니다. 점검 후 현장에서 바로 주요 하자 내용에 대한 브리핑을 해드리기 때문에 더욱 만족도가 높습니다. 부득이한 경우 위임장을 통해 대리 점검도 가능합니다.
+                    </div>
+                </div>
+                <!-- FAQ Item 3 -->
+                <div class="border border-gray-200 rounded-lg overflow-hidden">
+                    <button class="w-full flex justify-between items-center p-5 bg-gray-50 hover:bg-gray-100 transition focus:outline-none" onclick="toggleFaq(this)">
+                        <span class="font-bold text-gray-800 text-left">Q. 예약은 언제쯤 하는 게 좋은가요?</span>
+                        <i class="ph ph-caret-down text-gray-500 transform transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-content bg-white p-5 border-t border-gray-100 text-gray-600">
+                        사전점검일이 확정되면 가급적 빨리 예약하시는 것이 좋습니다. 보통 점검일 2~3주 전에 예약이 마감되는 경우가 많으니 미리 일정을 선점하시길 추천드립니다.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reservation/Contact Section -->
+    <section id="reservation" class="py-20 bg-gray-50">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-gray-900 mb-4">상담 및 예약 문의</h2>
+                <p class="text-gray-600">
+                    아래 양식을 작성해 주시면 확인 후 신속하게 연락드리겠습니다.<br>
+                    급하신 건은 <strong>1555-1463</strong>으로 전화 주세요.
+                </p>
+            </div>
+
+            <form id="bookingForm" class="bg-white p-8 rounded-2xl shadow-xl border border-gray-100">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                    <div>
+                        <label for="name" class="block text-sm font-medium text-gray-700 mb-2">신청자 성함</label>
+                        <input type="text" id="name" required class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-orange-400 focus:border-transparent outline-none transition" placeholder="홍길동">
+                    </div>
+                    <div>
+                        <label for="phone" class="block text-sm font-medium text-gray-700 mb-2">연락처</label>
+                        <input type="tel" id="phone" required class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-orange-400 focus:border-transparent outline-none transition" placeholder="010-0000-0000">
+                    </div>
+                </div>
+
+                <div class="mb-6">
+                    <label for="apartment" class="block text-sm font-medium text-gray-700 mb-2">아파트 명 / 입주 예정일</label>
+                    <input type="text" id="apartment" required class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-orange-400 focus:border-transparent outline-none transition" placeholder="예: 00자이 101동 / 2024년 5월 말">
+                </div>
+
+                <div class="mb-6">
+                    <label for="size" class="block text-sm font-medium text-gray-700 mb-2">평형 (분양 면적)</label>
+                    <select id="size" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-orange-400 focus:border-transparent outline-none transition bg-white">
+                        <option value="20평대">20평대 (59㎡)</option>
+                        <option value="30평대">30평대 (84㎡)</option>
+                        <option value="40평대">40평대 이상</option>
+                        <option value="기타">기타 / 오피스텔</option>
+                    </select>
+                </div>
+
+                <div class="mb-8">
+                    <label for="message" class="block text-sm font-medium text-gray-700 mb-2">문의 내용 (선택)</label>
+                    <textarea id="message" rows="3" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-orange-400 focus:border-transparent outline-none transition" placeholder="궁금하신 점이나 특별히 점검하고 싶은 부분이 있다면 적어주세요."></textarea>
+                </div>
+
+                <button type="submit" class="w-full bg-orange-400 text-white font-bold py-4 rounded-xl hover:bg-orange-500 transition shadow-lg text-lg flex justify-center items-center gap-2">
+                    <i class="ph-bold ph-paper-plane-right"></i> 무료 상담 신청하기
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12 pb-24 md:pb-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-6">
+                <div class="text-center md:text-left">
+                    <h3 class="text-2xl font-bold mb-2 flex items-center justify-center md:justify-start gap-2">
+                        <i class="ph-fill ph-house-line"></i> 점검하우
+                    </h3>
+                    <p class="text-gray-400 text-sm">
+                        아파트 사전점검 / 입주점검 / 하자점검 전문<br>
+                        고객님의 소중한 보금자리를 완벽하게 점검해 드립니다.
+                    </p>
+                </div>
+                <div class="text-center md:text-right">
+                    <p class="text-2xl font-bold text-orange-400 mb-2">
+                        <i class="ph-fill ph-phone"></i> 1555-1463
+                    </p>
+                    <p class="text-gray-500 text-sm">상담 가능 시간: 09:00 - 19:00 (연중무휴)</p>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-500 text-sm">
+                &copy; 2024 점검하우. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Mobile Fixed Call Button -->
+    <div class="fixed bottom-0 w-full bg-white border-t p-4 md:hidden z-40 flex gap-2">
+        <a href="tel:1555-1463" class="flex-1 bg-green-500 text-white py-3 rounded-lg font-bold text-center flex justify-center items-center gap-2 shadow-lg hover:bg-green-600 transition">
+            <i class="ph-fill ph-phone"></i> 전화 상담
+        </a>
+        <a href="#reservation" class="flex-1 bg-orange-400 text-white py-3 rounded-lg font-bold text-center flex justify-center items-center gap-2 shadow-lg hover:bg-orange-500 transition">
+            <i class="ph-fill ph-calendar-check"></i> 예약 신청
+        </a>
+    </div>
+
+    <!-- Success Modal (Hidden by default) -->
+    <div id="successModal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden flex items-center justify-center px-4">
+        <div class="bg-white rounded-2xl p-8 max-w-sm w-full text-center shadow-2xl animate-fade-in-up">
+            <div class="w-16 h-16 bg-green-100 text-green-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                <i class="ph-fill ph-check text-4xl"></i>
+            </div>
+            <h3 class="text-2xl font-bold text-gray-900 mb-2">신청 완료!</h3>
+            <p class="text-gray-600 mb-6">
+                상담 신청이 정상적으로 접수되었습니다.<br>
+                담당자가 확인 후 <strong>1555-1463</strong> 번호로<br>빠르게 연락드리겠습니다.
+            </p>
+            <button onclick="closeModal()" class="w-full bg-orange-400 text-white font-bold py-3 rounded-xl hover:bg-orange-500 transition">
+                확인
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Mobile Menu Toggle
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+        });
+
+        // Form Submission Logic
+        const form = document.getElementById('bookingForm');
+        const modal = document.getElementById('successModal');
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            // In a real scenario, you would send data to a server here.
+            // For now, we simulate success.
+            modal.classList.remove('hidden');
+            form.reset();
+        });
+
+        function closeModal() {
+            modal.classList.add('hidden');
+        }
+
+        // Close modal when clicking outside
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                closeModal();
+            }
+        });
+
+        // FAQ Toggle
+        function toggleFaq(button) {
+            const content = button.nextElementSibling;
+            const icon = button.querySelector('i');
+            
+            // Toggle current
+            if (content.style.maxHeight && content.style.maxHeight !== '0px') {
+                content.style.maxHeight = '0px';
+                content.style.opacity = '0';
+                icon.style.transform = 'rotate(0deg)';
+            } else {
+                content.style.maxHeight = content.scrollHeight + 'px';
+                content.style.opacity = '1';
+                icon.style.transform = 'rotate(180deg)';
+            }
+        }
+    </script>
+</body>
+</html>
